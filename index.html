@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>المنصة الإدارية العسكرية | القيادة العامة لـ CID</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 30%, #0b0e17, #03050a);
+            color: #eef2ff;
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* الهيدر العسكري */
+        .military-header {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .military-header h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #e0e4ff, #8a9bff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 1px;
+        }
+        .military-header p {
+            color: #9aa3c2;
+            margin-top: 0.3rem;
+            font-weight: 500;
+        }
+        .rights-small {
+            font-size: 0.7rem;
+            color: #6a71a5;
+            margin-top: 0.5rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* بطاقة البحث والجدول */
+        .card {
+            background: rgba(12, 16, 28, 0.75);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            border: 1px solid rgba(70, 85, 120, 0.5);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.5);
+            padding: 1.5rem 1.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .search-section {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.8rem;
+        }
+        .search-box {
+            flex: 2;
+            position: relative;
+        }
+        .search-box i {
+            position: absolute;
+            right: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #6a71a5;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 0.9rem 2.5rem 0.9rem 1rem;
+            background: #0c1020;
+            border: 1px solid #2d344b;
+            border-radius: 40px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+        }
+        .search-box input:focus {
+            border-color: #4f6eff;
+            box-shadow: 0 0 0 2px rgba(79, 110, 255, 0.3);
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            border-radius: 20px;
+        }
+        .modern-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+        .modern-table th {
+            text-align: right;
+            padding: 1rem 1rem;
+            background: #0f1425;
+            color: #cbd5ff;
+            font-weight: 700;
+            border-bottom: 2px solid #2a3150;
+        }
+        .modern-table td {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid #20273f;
+            font-weight: 500;
+        }
+        .modern-table tr:hover {
+            background: #11162a;
+        }
+        .rank-badge {
+            background: #1f2a48;
+            padding: 0.2rem 0.8rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            color: #b9cdff;
+        }
+        .class-badge {
+            background: #17212e;
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+        .rights-icon {
+            font-size: 0.7rem;
+            color: #7c8bd6;
+            margin-right: 6px;
+            cursor: default;
+        }
+
+        .admin-login-btn {
+            background: linear-gradient(95deg, #1f294b, #0e1329);
+            border: 1px solid #4a60b0;
+            color: #eef3ff;
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .admin-login-btn:hover {
+            background: #2d3a6b;
+            border-color: #7c92f0;
+            transform: scale(1.02);
+        }
+
+        /* لوحة التحكم */
+        .admin-panel {
+            margin-top: 2rem;
+            display: none;
+        }
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+            border-right: 4px solid #4f6eff;
+            padding-right: 1rem;
+        }
+        .logout-btn {
+            background: #2c1f3a;
+            border: 1px solid #a55eff;
+            padding: 0.5rem 1.3rem;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .add-form {
+            background: #0b0f1c;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin-bottom: 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: flex-end;
+            border: 1px solid #2d334f;
+        }
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+        }
+        .form-group label {
+            display: block;
+            font-size: 0.75rem;
+            color: #a0a9d5;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            background: #12172f;
+            border: 1px solid #2f375a;
+            padding: 0.7rem 0.8rem;
+            border-radius: 18px;
+            color: white;
+            font-size: 0.9rem;
+            outline: none;
+        }
+        .btn-add {
+            background: #2c6e2c;
+            border: none;
+            padding: 0.7rem 1.8rem;
+            border-radius: 30px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+        .btn-add:hover { background: #3e9442; }
+        .delete-btn {
+            background: #6d2e2e;
+            border: none;
+            color: white;
+            padding: 0.4rem 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 0.75rem;
+        }
+        .delete-btn:hover { background: #a14242; }
+
+        /* مودال كلمة السر */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background: #0d1225;
+            border-radius: 32px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            border: 1px solid #4f6eff;
+        }
+        .modal-content input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 1rem 0;
+            background: #010518;
+            border: 1px solid #3c4570;
+            border-radius: 40px;
+            color: white;
+            text-align: center;
+        }
+        .rights-note {
+            font-size: 0.7rem;
+            color: #8f9bcf;
+            margin-top: 8px;
+            border-top: 1px dashed #2f3a60;
+            padding-top: 8px;
+        }
+
+        /* إعلان الحقوق الدوري */
+        .rights-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            background: #0c1125e6;
+            backdrop-filter: blur(12px);
+            border: 2px solid #8a9bff;
+            border-radius: 28px;
+            padding: 1.5rem;
+            text-align: center;
+            z-index: 2000;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.6);
+            animation: fadeInScale 0.2s ease;
+            direction: rtl;
+        }
+        .rights-overlay i {
+            font-size: 2rem;
+            color: #ffd966;
+            margin-bottom: 0.5rem;
+        }
+        .rights-overlay h4 {
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+            color: #eef;
+        }
+        .rights-overlay p {
+            font-size: 0.85rem;
+            color: #cbd5ff;
+        }
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: translate(-50%, -50%) scale(0.9);}
+            to { opacity: 1; transform: translate(-50%, -50%) scale(1);}
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: #1f2a44;
+            padding: 0.7rem 1.2rem;
+            border-radius: 50px;
+            color: #ccdeff;
+            font-weight: 500;
+            z-index: 1100;
+            border-right: 4px solid #4f6eff;
+            font-size: 0.85rem;
+            animation: fadeOut 3s forwards;
+        }
+        @keyframes fadeOut {
+            0% { opacity: 1; transform: translateY(0);}
+            70% { opacity: 1;}
+            100% { opacity: 0; visibility: hidden;}
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.7rem;
+            color: #5a618b;
+            border-top: 1px solid #212842;
+            padding-top: 1rem;
+        }
+        @media (max-width: 680px) {
+            body { padding: 1rem; }
+            .card { padding: 1rem; }
+            .add-form { flex-direction: column; align-items: stretch; }
+            .rights-overlay { width: 85%; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="military-header">
+        <h1><i class="fas fa-shield-hooded"></i>   القيادة العسكريةلـ CID</h1>
+        <p>نظام إدارة الأفراد – سيرفر ديسكورد الرسمي</p>
+        <div class="rights-small"><i class="fas fa-copyright"></i> جميع الحقوق محفوظة لصاحب الموقع، يوزر الدسكورد  | <strong>f5__m</strong></div>
+    </div>
+
+    <!-- الواجهة العامة -->
+    <div class="card">
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="ابحث باسم العسكري ...">
+            </div>
+            <div style="font-size:0.75rem; color:#818bc2;"><i class="fas fa-balance-scale"></i> حقوق المنصة محفوظة | f5__m</div>
+        </div>
+        <div class="table-wrapper">
+            <table class="modern-table" id="publicTable">
+                <thead><tr><th>الاسم الكامل <span class="rights-icon" title="حقوق التصميم لـ f5__m"><i class="far fa-registered"></i></span></th><th>الرتبة</th><th>الصنف / التخصص</th></tr></thead>
+                <tbody id="publicTableBody"></tbody>
+            </table>
+        </div>
+        <div class="rights-small" style="margin-top: 12px; text-align: left;"><i class="fas fa-laptop-code"></i> المنصة تحت الحماية القانونية | التصميم والتطوير، يوزر الدسكورد© f5__m</div>
+    </div>
+
+    <!-- زر الدخول الإداري -->
+    <div style="display: flex; justify-content: center; margin: 0.5rem 0 1rem;">
+        <button id="openAdminLoginBtn" class="admin-login-btn"><i class="fas fa-lock"></i> الدخول إلى لوحة القيادة</button>
+    </div>
+
+    <!-- لوحة التحكم (مخفية) -->
+    <div id="adminPanel" class="admin-panel">
+        <div class="card" style="padding: 1.5rem;">
+            <div class="admin-header">
+                <h3><i class="fas fa-crown"></i> لوحة التحكم - القيادة العليا</h3>
+                <button id="logoutAdminBtn" class="logout-btn"><i class="fas fa-sign-out-alt"></i> تسجيل الخروج</button>
+            </div>
+
+            <div class="add-form">
+                <div class="form-group">
+                    <label><i class="fas fa-user"></i> الاسم الكامل <span class="rights-icon">(© f5__m)</span></label>
+                    <input type="text" id="soldierName" placeholder="مثال: خالد السبيعي" autocomplete="off">
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-star-of-life"></i> الرتبة</label>
+                    <select id="rankSelect"></select>
+                </div>
+                <div class="form-group">
+                    <label><i class="fas fa-folder-tree"></i> الصنف</label>
+                    <select id="classSelect"></select>
+                </div>
+                <button id="addSoldierBtn" class="btn-add"><i class="fas fa-plus-circle"></i> إضافة عسكري</button>
+            </div>
+            <div class="rights-small" style="margin: -0.5rem 0 1rem 0;"><i class="fas fa-key"></i> عمليات الإدارة مسجلة باسم المالك،يوزر الدسكورد f5__m</div>
+
+            <h4 style="margin: 1rem 0 0.7rem 0;"><i class="fas fa-trash-alt"></i> قائمة العساكر (إدارة)</h4>
+            <div class="table-wrapper">
+                <table class="modern-table" id="adminTable">
+                    <thead><tr><th>الاسم</th><th>الرتبة</th><th>الصنف</th><th>الإجراءات <span class="rights-icon">(f5__m)</span></th></tr></thead>
+                    <tbody id="adminTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <i class="fas fa-copyright"></i> هذا النظام هو ملكية فكرية خاصة لـ <strong>f5__m</strong> على منصة ديسكورد. جميع الحقوق محفوظة. يمنع نسخ أو إعادة توزيع الكود دون إذن.
+    </footer>
+</div>
+
+<!-- مودال كلمة السر -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-key" style="font-size: 2rem; color:#6f8cff;"></i>
+        <h3>منطقة القيادة</h3>
+        <p>أدخل كلمة السر الإدارية</p>
+        <input type="password" id="adminPasswordInput" placeholder="********">
+        <div><button id="submitPasswordBtn">تأكيد</button> <button id="closeModalBtn">إلغاء</button></div>
+        <div class="rights-note"><i class="fas fa-shield-alt"></i> هذه الصلاحية محمية بموجب حقوق النشر ،يوزر الدسكورد© f5__m</div>
+        <div id="modalError" class="error-msg" style="color:#ff8a7a; font-size:0.75rem;"></div>
+    </div>
+</div>
+
+<script>
+    // ---------------------- القوائم الثابتة -----------------------
+    const RANKS_LIST = ["جندي", "جندي أول", "عريف", "رقيب", "رقيب أول", "ملازم", "ملازم أول", "نقيب", "رائد", "مقدم", "عقيد", "عميد"];
+    const CLASS_LIST = ["", "Personnel Supervisor", "Dispatch", "Airship", "Officers Supervisor", "اندر كفر", "", ""];
+
+    const STORAGE_KEY = "military_system_data";
+    let soldiers = [];      // بداية فارغة بدون بيانات افتراضية
+    let isAdminLogged = false;
+    let rightsInterval = null;
+
+    // حفظ واسترجاع
+    function saveToLocalStorage() { localStorage.setItem(STORAGE_KEY, JSON.stringify(soldiers)); }
+    function loadData() {
+        const stored = localStorage.getItem(STORAGE_KEY);
+        if (stored) soldiers = JSON.parse(stored);
+        else soldiers = [];   // لا بيانات افتراضية أبداً
+    }
+
+    // عرض الجدول العام
+    function renderPublicTable() {
+        const searchTerm = document.getElementById("searchInput")?.value.toLowerCase().trim() || "";
+        let filtered = soldiers.filter(s => s.name.toLowerCase().includes(searchTerm));
+        const tbody = document.getElementById("publicTableBody");
+        if (!tbody) return;
+        if (filtered.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="3" style="text-align:center;">⚠️ لا يوجد عساكر مسجلين<td></tr>`;
+            return;
+        }
+        tbody.innerHTML = filtered.map(soldier => `
+            <tr>
+                <td style="font-weight:600;">${escapeHtml(soldier.name)} <span class="rights-icon" title="حقوق التطوير محفوظة"><i class="far fa-registered"></i> f5__m</span></td>
+                <td><span class="rank-badge">${escapeHtml(soldier.rank)}</span></td>
+                <td><span class="class-badge">${escapeHtml(soldier.class)}</span></td>
+            </tr>
+        `).join("");
+    }
+
+    function renderAdminTable() {
+        const tbody = document.getElementById("adminTableBody");
+        if (!tbody) return;
+        if (soldiers.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="4" style="text-align:center;">لا يوجد عساكر، أضف أول عنصر<td></tr>`;
+            return;
+        }
+        tbody.innerHTML = soldiers.map(soldier => `
+            <tr>
+                <td>${escapeHtml(soldier.name)} <span class="rights-icon" style="font-size:0.65rem;">©f5__m</span></td>
+                <td><span class="rank-badge">${escapeHtml(soldier.rank)}</span></td>
+                <td>${escapeHtml(soldier.class)}</td>
+                <td><button class="delete-btn" data-id="${soldier.id}"><i class="fas fa-user-slash"></i> حذف</button></td>
+            </tr>
+        `).join("");
+        document.querySelectorAll(".delete-btn").forEach(btn => {
+            btn.addEventListener("click", (e) => {
+                const id = parseInt(btn.getAttribute("data-id"));
+                deleteSoldierById(id);
+            });
+        });
+    }
+
+    function deleteSoldierById(id) {
+        const newList = soldiers.filter(s => s.id !== id);
+        if (newList.length === soldiers.length) return;
+        soldiers = newList;
+        saveToLocalStorage();
+        renderPublicTable();
+        if (isAdminLogged) renderAdminTable();
+        showToast("🗑️ تم حذف العسكري بنجاح", "#7c9eff");
+    }
+
+    function addSoldier(name, rank, soldierClass) {
+        if (!name || name.trim() === "") { showToast("❌ الاسم مطلوب", "#ff8877"); return false; }
+        if (!RANKS_LIST.includes(rank) || !CLASS_LIST.includes(soldierClass)) return false;
+        const newId = Date.now() + Math.floor(Math.random() * 10000);
+        soldiers.push({ id: newId, name: name.trim(), rank: rank, class: soldierClass });
+        saveToLocalStorage();
+        renderPublicTable();
+        if (isAdminLogged) renderAdminTable();
+        showToast(`✅ تمت إضافة ${name.trim()}`, "#6fcf97");
+        return true;
+    }
+
+    function populateAdminSelects() {
+        const rankSelect = document.getElementById("rankSelect");
+        const classSelect = document.getElementById("classSelect");
+        if (rankSelect) {
+            rankSelect.innerHTML = "";
+            RANKS_LIST.forEach(r => { let opt = document.createElement("option"); opt.value = r; opt.textContent = r; rankSelect.appendChild(opt); });
+        }
+        if (classSelect) {
+            classSelect.innerHTML = "";
+            CLASS_LIST.forEach(c => { let opt = document.createElement("option"); opt.value = c; opt.textContent = c; classSelect.appendChild(opt); });
+        }
+    }
+
+    function showToast(message, colorHint) {
+        const old = document.querySelector(".toast-msg");
+        if (old) old.remove();
+        const toast = document.createElement("div");
+        toast.className = "toast-msg";
+        toast.innerHTML = `<i class="fas fa-info-circle"></i> ${message}`;
+        toast.style.borderRightColor = colorHint;
+        document.body.appendChild(toast);
+        setTimeout(() => { if (toast.parentNode) toast.remove(); }, 2800);
+    }
+
+    function escapeHtml(str) {
+        if (!str) return "";
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    // إعلان الحقوق الدوري (كل 15 ثانية)
+    function showRightsNotice() {
+        const existing = document.querySelector(".rights-overlay");
+        if (existing) existing.remove();
+        const div = document.createElement("div");
+        div.className = "rights-overlay";
+        div.innerHTML = `
+            <i class="fas fa-copyright"></i>
+            <h4>حقوق الملكية الفكرية</h4>
+            <p>جميع محتويات هذه المنصة، التصميم، الأكواد، والأعمال الإدارية محفوظة بالكامل لصاحبها<br>
+            <strong style="color:#ffd966;">f5__m</strong> على منصة ديسكورد.<br>
+            يمنع الاقتباس أو إعادة الاستخدام دون إذن خطي.</p>
+            <small style="display:block; margin-top:8px;">⚡ هذا النظام محمي قانونياً</small>
+        `;
+        document.body.appendChild(div);
+        setTimeout(() => {
+            if (div.parentNode) div.remove();
+        }, 5000);
+    }
+
+    function startRightsInterval() {
+        if (rightsInterval) clearInterval(rightsInterval);
+        rightsInterval = setInterval(() => {
+            showRightsNotice();
+        }, 30000);
+    }
+    function stopRightsInterval() {
+        if (rightsInterval) { clearInterval(rightsInterval); rightsInterval = null; }
+    }
+
+    // إدارة الجلسة الإدارية
+    function showAdminPanel() {
+        document.getElementById("adminPanel").style.display = "block";
+        isAdminLogged = true;
+        renderAdminTable();
+        document.getElementById("openAdminLoginBtn").style.display = "none";
+    }
+    function hideAdminPanel() {
+        document.getElementById("adminPanel").style.display = "none";
+        isAdminLogged = false;
+        document.getElementById("openAdminLoginBtn").style.display = "inline-flex";
+    }
+    function openPasswordModal() {
+        const modal = document.getElementById("passwordModal");
+        if (modal) {
+            modal.style.display = "flex";
+            document.getElementById("adminPasswordInput").value = "";
+            document.getElementById("modalError").innerText = "";
+        }
+    }
+    function closePasswordModal() { document.getElementById("passwordModal").style.display = "none"; }
+    function verifyPasswordAndLogin() {
+        const pwd = document.getElementById("adminPasswordInput").value;
+        if (pwd === "CIIDD") {
+            closePasswordModal();
+            showAdminPanel();
+            showToast("🔓 مرحباً قائد السيرفر، تم فتح لوحة التحكم", "#6fcf97");
+            renderAdminTable();
+        } else {
+            document.getElementById("modalError").innerText = "❌ كلمة السر غير صحيحة، حاول مرة أخرى";
+        }
+    }
+    function logoutAdmin() { hideAdminPanel(); showToast("🔒 تم تسجيل الخروج من لوحة القيادة", "#ffaa66"); }
+
+    // تهيئة كاملة
+    document.addEventListener("DOMContentLoaded", () => {
+        loadData();                 // بدون بيانات افتراضية
+        populateAdminSelects();
+        renderPublicTable();
+        // تشغيل الإعلان الدوري
+        startRightsInterval();
+
+        // أحداث البحث
+        const searchInput = document.getElementById("searchInput");
+        if (searchInput) searchInput.addEventListener("input", () => renderPublicTable());
+
+        // أحداث الدخول
+        document.getElementById("openAdminLoginBtn").addEventListener("click", openPasswordModal);
+        document.getElementById("submitPasswordBtn").addEventListener("click", verifyPasswordAndLogin);
+        document.getElementById("closeModalBtn").addEventListener("click", closePasswordModal);
+        document.getElementById("logoutAdminBtn").addEventListener("click", logoutAdmin);
+
+        // إضافة عسكري
+        document.getElementById("addSoldierBtn").addEventListener("click", () => {
+            if (!isAdminLogged) {
+                showToast("⚠️ يجب تسجيل الدخول أولاً إلى لوحة التحكم", "#ff9f6e");
+                openPasswordModal();
+                return;
+            }
+            const name = document.getElementById("soldierName").value.trim();
+            const rank = document.getElementById("rankSelect").value;
+            const cls = document.getElementById("classSelect").value;
+            if (addSoldier(name, rank, cls)) {
+                document.getElementById("soldierName").value = "";
+            }
+        });
+
+        // إغلاق المودال عند الضغط خارجها
+        window.addEventListener("click", (e) => {
+            const modal = document.getElementById("passwordModal");
+            if (e.target === modal) closePasswordModal();
+        });
+
+        hideAdminPanel(); // تأكيد
+        renderPublicTable();
+    });
+</script>
+</body>
+</html>
